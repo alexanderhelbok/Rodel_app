@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/sled.dart';
 import '../widgets/g_plot.dart';
+import '../widgets/color_bar_slider.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
 class SledDetailScreen extends StatefulWidget {
@@ -141,15 +142,16 @@ class _SledDetailScreenState extends State<SledDetailScreen> {
           const SizedBox(height: 16),
 
           Text("Brightness / Mode"),
-          Slider(
+          ColorBarSlider(
             value: frontlightValue,
             min: -100,
             max: 100,
-            divisions: 200,
-            label: frontlightValue.toStringAsFixed(0),
-            onChanged: (value) {
+            gradient: frontlightValue >= 0
+              ? LinearGradient(colors: [Colors.green, Colors.lightGreen])
+              : LinearGradient(colors: [Colors.orange, Colors.red]),
+            onChanged: (val) {
               setState(() {
-                frontlightValue = value;
+                frontlightValue = val;
               });
             },
           ),
@@ -170,15 +172,16 @@ class _SledDetailScreenState extends State<SledDetailScreen> {
           const SizedBox(height: 16),
 
           Text("Brightness"),
-          Slider(
+          ColorBarSlider(
             value: stripBrightness,
             min: 0,
             max: 100,
-            divisions: 100,
-            label: stripBrightness.toStringAsFixed(0),
-            onChanged: (value) {
+            gradient: LinearGradient(
+              colors: [Colors.blue, Colors.cyan],
+            ),
+            onChanged: (val) {
               setState(() {
-                stripBrightness = value;
+                stripBrightness = val;
               });
             },
           ),
